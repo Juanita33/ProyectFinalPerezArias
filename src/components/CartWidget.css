@@ -1,0 +1,35 @@
+.cart-widget {
+    position: relative;
+    font-size: 28px;
+    cursor: pointer;
+    color: hsl(69, 100%, 72%); 
+    padding: 8px;
+    border: 2px solid hsl(69, 100%, 72%); 
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: hsl(69, 100%, 72%);
+  }
+  
+  .cart-widget:hover {
+    background-color: #9b44d5; 
+    color: hsl(69, 100%, 72%);            
+  }
+  
+  .cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #FEB477;
+    color: black;
+    font-size: 12px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 1px solid black;
+  }
+  
+  
