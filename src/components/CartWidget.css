@@ -1,35 +1,75 @@
-.cart-widget {
-    position: relative;
-    font-size: 28px;
-    cursor: pointer;
-    color: hsl(69, 100%, 72%); 
-    padding: 8px;
-    border: 2px solid hsl(69, 100%, 72%); 
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    background-color: hsl(69, 100%, 72%);
+/* Botón de carrito grande y vistoso */
+.cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+  border-radius: 8px;
+
+  background-color: hsl(69, 100%, 72%);
+  color: black; 
+  text-decoration: none;
+  border: 2px solid #9b44d5; 
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  transition: all 0.3s ease;
+  cursor: pointer;  
+    
+}
+
+.cart-btn:hover { filter: brightness(.95); 
+  background-color: #9b44d5; 
+  color: hsl(69, 100%, 72%); }
+.cart-btn:active { transform: scale(.98); }
+
+/* Ícono más grande */
+.cart-icon {
+  display: block;
+}
+
+/* Texto opcional “Carrito” */
+.cart-label {
+  display: none;              /* si quieres mostrarlo, cambia a inline-block */
+  font-size: 0.95rem;
+}
+
+/* Badge/contador */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+  color: #FEB477;
+  border: 2px solid #FEB477;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Modo compacto en pantallas pequeñas */
+@media (max-width: 680px) {
+  .cart-btn {
+    padding: 8px 12px;
   }
-  
-  .cart-widget:hover {
-    background-color: #9b44d5; 
-    color: hsl(69, 100%, 72%);            
-  }
-  
   .cart-badge {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background-color: #FEB477;
-    color: black;
-    font-size: 12px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    border: 1px solid black;
+    top: -6px; right: -6px;
+    min-width: 20px; height: 20px;
+    font-size: 11px;
   }
-  
+}
+
   

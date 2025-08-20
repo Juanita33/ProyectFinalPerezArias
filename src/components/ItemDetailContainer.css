@@ -1,0 +1,51 @@
+.item-detail-container {
+    padding: 20px;
+    color: #FEB477;
+  }
+  
+  .detail-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  
+  .detail-thumb {
+    background: #151515;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .price {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  
+  .btn {
+    padding: 8px 12px;
+    background: hsl(69, 100%, 72%);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: #FEB477;
+    border: 1px solid #FEB477;
+  }
+  
+  .btn:hover {
+    opacity: 0.9;
+  }
+  

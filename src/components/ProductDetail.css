@@ -1,0 +1,36 @@
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  padding: 24px;
+  color: #FEB477;
+}
+
+.detail-info { display: flex; flex-direction: column; gap: 8px; }
+.detail-title { margin: 0; font-size: 1.6rem; }
+.detail-category, .detail-desc, .detail-price { margin: 0; }
+.detail-price { font-weight: 800; margin-top: 6px; }
+
+.detail-actions { display: flex; gap: 12px; margin-top: 14px; }
+
+.btn {
+  padding: 10px 14px;
+  border: 2px solid #FEB477;
+  background: #FEB477;
+  color: #000;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(0.92); }
+
+.btn-outline {
+  background: transparent;
+  color: #FEB477;
+  border-color: #FEB477;
+}
+
+@media (max-width: 860px) {
+  .detail { grid-template-columns: 1fr; }
+}

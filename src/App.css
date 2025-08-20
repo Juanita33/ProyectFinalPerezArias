@@ -4,3 +4,39 @@ body {
   background-color: #000000; 
   color: #FEB477; 
 }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Cada card de producto */
+.product-card {
+  background-color: #1a1a1a;
+  border: 1px solid  hsl(69, 100%, 72%);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  color: whitesmoke
+}
+
+/* Imagen del producto */
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover; /* mantiene proporciones */
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Título del producto */
+.product-card h3 {
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+/* Precio */
+.product-card p {
+  margin: 5px 0;
+}

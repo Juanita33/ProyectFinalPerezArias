@@ -1,0 +1,92 @@
+/* =========================
+   LISTADO (cards)
+   ========================= */
+
+/* Contenedor base (camisas) */
+.thumb {
+    background: #151515;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    height: 220px;               /* base */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  
+  /* Pantalones (vertical): acepta ambas clases que mencionaste */
+  .thumb--pant,
+  .thumb--vertical {
+    height: 420px;               /* más alto para entrar completos */
+  }
+  
+  /* Zapatos (más apaisado) */
+  .thumb--shoe {
+    height: 260px;
+  }
+  
+  /* Imagen SIEMPRE completa (gana por especificidad y !important) */
+  .thumb img,
+  .product-card .thumb img,
+  .catalog-thumb img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    background: #111;
+  }
+  
+  /* =========================
+     DETALLE
+     ========================= */
+  
+  .detail-thumb {
+    background: #151515;
+    border: 1px solid hsl(69, 100%, 72%);
+    border-radius: 12px;
+    height: 420px;               /* base detalle: camisas/zapatos */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  /* Pantalones en detalle: acepta ambas variantes */
+  .detail-thumb.thumb--pant,
+  .detail-thumb--vertical {
+    height: 600px;
+  }
+  
+  /* Imagen completa en detalle (con más especificidad) */
+  .detail-thumb img,
+  .detail .detail-thumb img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    background: #111;
+  }
+  
+  /* Placeholder */
+  .placeholder {
+    color: #FEB477;
+    opacity: 0.7;
+    font-weight: 700;
+  }
+  
+  /* Responsive finito */
+  @media (max-width: 860px) {
+    .detail-thumb { height: 360px; }
+    .detail-thumb.thumb--pant,
+    .detail-thumb--vertical { height: 520px; }
+  }
+  @media (max-width: 420px) {
+    .thumb { height: 200px; }
+    .thumb--pant,
+    .thumb--vertical { height: 360px; }
+    .thumb--shoe { height: 220px; }
+  }
+  
