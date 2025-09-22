@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ProyectFinalPerezArias/static/css/main.8bd24667.css",
+    "main.js": "/ProyectFinalPerezArias/static/js/main.1dd6503e.js",
+    "index.html": "/ProyectFinalPerezArias/index.html",
+    "main.8bd24667.css.map": "/ProyectFinalPerezArias/static/css/main.8bd24667.css.map",
+    "main.1dd6503e.js.map": "/ProyectFinalPerezArias/static/js/main.1dd6503e.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8bd24667.css",
+    "static/js/main.1dd6503e.js"
+  ]
+}
