@@ -9,11 +9,12 @@ const NavBar = () => {
       {/* Logo */}
       <div className="brand">
         <Link to="/" aria-label="Ir al inicio">
-          <img
-            src="/images/logo.jpg"  /* tu logo en public/images/logo.jpg */
-            alt="Logo de la tienda"
-            className="brand__img"
-          />
+        <img
+          src={`${process.env.PUBLIC_URL}/images/logo.jpg`}
+          alt="Logo de la tienda"
+          className="brand__img"
+       />
+
         </Link>
       </div>
 

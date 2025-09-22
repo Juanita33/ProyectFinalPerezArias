@@ -1,31 +1,28 @@
 import React, { useState } from 'react';
+import '../components/itemCount.css'; // opcional
 
-const ItemCount = ({ initial = 1, min = 1, max = 10, onChange }) => {
-  const [count, setCount] = useState(initial);
+export default function ItemCount({ stock = 0, initial = 1, onAdd, disabled = false }) {
+  const [qty, setQty] = useState(initial);
 
-  const increase = () => {
-    if (count < max) {
-      const newCount = count + 1;
-      setCount(newCount);
-      onChange && onChange(newCount);
-    }
-  };
-
-  const decrease = () => {
-    if (count > min) {
-      const newCount = count - 1;
-      setCount(newCount);
-      onChange && onChange(newCount);
-    }
-  };
+  const dec = () => setQty(q => Math.max(1, q - 1));
+  const inc = () => setQty(q => Math.min(stock, q + 1));
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-      <button className="btn btn-outline" onClick={decrease}>-</button>
-      <span style={{ color: '#FEB477', fontSize: '1.2rem' }}>{count}</span>
-      <button className="btn btn-outline" onClick={increase}>+</button>
+    <div className="item-count">
+      <div className="item-count__controls">
+        <button onClick={dec} disabled={disabled || qty <= 1}>–</button>
+        <span>{qty}</span>
+        <button onClick={inc} disabled={disabled || qty >= stock || stock === 0}>+</button>
+      </div>
+      <button
+        className="btn"
+        onClick={() => onAdd(qty)}
+        disabled={disabled || stock === 0}
+      >
+        Agregar al carrito
+      </button>
+      {stock > 0 && <small className="hint">Stock disponible: {stock}</small>}
     </div>
   );
-};
+}
 
-export default ItemCount;

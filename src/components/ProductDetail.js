@@ -1,49 +1,74 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import './ProductDetail.css';
-import '../styles/productMedia.css';
-import ItemCount from './ItemCount';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/CartContext'; // usa tu contexto
+import ItemCount from './ItemCount';               // componente de cantidad
+import '../components/productDetail.css'
+import { imageUrl } from '../Utils/media'; 
+      
 
-const ProductDetail = ({ product }) => {
+export default function ProductDetail({ product }) {
   const { addItem } = useCart();
-  const [qty, setQty] = useState(1);
+  const [addedQty, setAddedQty] = useState(0);
 
-  const thumbClass =
-    product.category === 'pantalones'
-      ? 'detail-thumb detail-thumb--pant'
-      : 'detail-thumb';
+  if (!product) return null;
 
-  const handleAdd = () => {
-    if (!product) return;
-    addItem(product, qty); // <- AGREGA UNA PRENDA SUELTA
-    alert(`Agregado: ${qty} x "${product.title}"`);
+  const handleAdd = (qty) => {
+    if (qty <= 0) return;
+    // Estructura esperada: { id, title, price, stock, image, description, category }
+    const payload = {
+      id: product.id,
+      title: product.title,
+      price: Number(product.price) || 0,
+      stock: Number(product.stock) || 0,
+      thumbnail: product.image || '', // por compatibilidad con el contexto que espera thumbnail a veces
+      image: product.image || ''
+    };
+    addItem(payload, qty);
+    setAddedQty(qty);
   };
 
+  const outOfStock = (Number(product.stock) || 0) <= 0;
+
   return (
-    <div className="detail">
-      <div className={thumbClass}>
-        {product.image ? <img src={product.image} alt={product.title} /> : <div className="placeholder">IMG</div>}
+    <section className="product-detail">
+      <div className="product-detail__media">
+        {product.image ? (
+          <img src={imageUrl(product.image)} alt={product.title} />
+        ) : (
+          <div className="placeholder">Sin imagen</div>
+        )}
       </div>
 
-      <div className="detail-info">
-        <h2 className="detail-title">{product.title}</h2>
-        <p className="detail-category">Categoría: {product.category}</p>
-        <p className="detail-desc">{product.description}</p>
-        <p className="detail-price">${product.price}</p>
+      <div className="product-detail__info">
+        <h2>{product.title}</h2>
+        <p className="price">${product.price}</p>
+        <p className="desc">{product.description}</p>
+        {product.category && (
+          <p className="meta">
+            Categoría: <strong>{product.category}</strong>
+          </p>
+        )}
 
-        <ItemCount initial={1} min={1} max={10} onChange={setQty} />
+        {outOfStock && <p className="no-stock">Producto sin stock</p>}
 
-        <div className="detail-actions" style={{ marginTop: 12 }}>
-          <button className="btn" onClick={handleAdd}>Agregar al carrito</button>
-          <Link className="btn btn-outline" to={-1}>Volver</Link>
-        </div>
+        {addedQty > 0 ? (
+          <div className="post-add-actions">
+            <Link className="btn" to="/cart">Ir al carrito</Link>
+            <Link className="btn btn--secondary" to="/">Seguir comprando</Link>
+          </div>
+        ) : (
+          <ItemCount
+            stock={Number(product.stock) || 0}
+            initial={1}
+            onAdd={handleAdd}
+            disabled={outOfStock}
+          />
+        )}
       </div>
-    </div>
+    </section>
   );
-};
+}
 
-export default ProductDetail;
 
 
 

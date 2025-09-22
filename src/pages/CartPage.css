@@ -47,3 +47,21 @@
   .cart-images { order: -1; }
   .cart-footer { flex-direction: column; align-items: flex-start; }
 }
+.cart-images {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cart-images .thumb {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.cart-images .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

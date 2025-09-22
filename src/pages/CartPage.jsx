@@ -2,19 +2,26 @@ import React, { useMemo } from 'react';
 import { useCart } from '../context/CartContext';
 import './CartPage.css';
 import '../styles/productMedia.css';
+import { imageUrl } from '../Utils/media';
 
 export default function CartPage() {
-  const { items, removeItem, clear, total, lineTotal } = useCart();
+  const { items, removeItem, clear, total: ctxTotal } = useCart();
 
   const hasItems = items.length > 0;
-  const orderId = useMemo(
-    () => `ORD-${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`,
-    [items.length]
-  );
+
+  // Calcula total aunque vengan ítems en formato viejo o nuevo
+  const total = useMemo(() => {
+    return items.reduce((acc, it) => {
+      const data = it.product ? it.product : it;     // plano vs anidado
+      const price = Number(data?.price) || 0;
+      const qty   = Number(it?.qty) || 0;
+      return acc + price * qty;
+    }, 0);
+  }, [items]);
 
   const handleCheckout = () => {
     if (!hasItems) return;
-    alert(`¡Gracias por tu compra!\nPedido: ${orderId}\nTotal: $${total}`);
+    alert(`¡Gracias por tu compra!\nTotal: $${total}`);
     clear();
   };
 
@@ -27,57 +34,57 @@ export default function CartPage() {
       ) : (
         <>
           <ul className="cart-list">
-            {items.map(it => {
-              const subtotal = lineTotal(it);
+            {items.map((it) => {
+              // Soporta ambas estructuras:
+              const data = it.product ? it.product : it; // si viene anidado usa product; si no, el plano
+              const title = data?.title || 'Producto';
+              const price = Number(data?.price) || 0;
+              const qty   = Number(it?.qty) || 0;
+              const subtotal = price * qty;
 
-              // Línea de prenda individual
-              if (it.kind === 'product') {
-                return (
-                  <li key={it.id} className="cart-item">
-                    <div className="cart-images">
-                      <div className="thumb">
-                        {it.product?.image && <img src={it.product.image} alt={it.product.title} />}
-                      </div>
-                    </div>
-                    <div className="cart-info">
-                      <p><strong>{it.product?.title}</strong></p>
-                      <p>Precio: ${it.product?.price}</p>
-                      <p>Cantidad: {it.qty}</p>
-                      <p className="cart-total">Subtotal: ${subtotal}</p>
-                    </div>
-                    <button className="btn btn-danger" onClick={() => removeItem(it.id)}>Eliminar</button>
-                  </li>
-                );
-              }
+              return (
+                <li key={it.id} className="cart-item">
+<div className="cart-images">
+  {Array.isArray(data?.images) && data.images.length > 0 ? (
+    data.images.slice(0, 3).map((img, idx) => (
+      <div className="thumb" key={idx}>
+        {img ? (
+          <img src={imageUrl(img)} alt={`${title} ${idx + 1}`} />
+        ) : (
+          <div className="placeholder">IMG</div>
+        )}
+      </div>
+    ))
+  ) : (
+    <div className="thumb">
+      {data?.image || data?.thumbnail ? (
+        <img src={imageUrl(data.image || data.thumbnail)} alt={title} />
+      ) : (
+        <div className="placeholder">IMG</div>
+      )}
+    </div>
+  )}
+</div>
 
-              // Línea de outfit
-              if (it.kind === 'outfit') {
-                const o = it.outfit;
-                return (
-                  <li key={it.id} className="cart-item">
-                    <div className="cart-images">
-                      <div className="thumb">{o.camisa?.image && <img src={o.camisa.image} alt={o.camisa.title} />}</div>
-                      <div className="thumb thumb--pant">{o.pantalon?.image && <img src={o.pantalon.image} alt={o.pantalon.title} />}</div>
-                      <div className="thumb thumb--shoe">{o.zapato?.image && <img src={o.zapato.image} alt={o.zapato.title} />}</div>
-                    </div>
-                    <div className="cart-info">
-                      <p><strong>Outfit</strong></p>
-                      <p>👕 {o.camisa?.title} - ${o.camisa?.price}</p>
-                      <p>👖 {o.pantalon?.title} - ${o.pantalon?.price}</p>
-                      <p>👟 {o.zapato?.title} - ${o.zapato?.price}</p>
-                      <p className="cart-total">Subtotal: ${subtotal}</p>
-                    </div>
-                    <button className="btn btn-danger" onClick={() => removeItem(it.id)}>Eliminar</button>
-                  </li>
-                );
-              }
+                    
 
-              return null;
+                  <div className="cart-info">
+                    <p><strong>{title}</strong></p>
+                    <p>Precio: ${price}</p>
+                    <p>Cantidad: {qty}</p>
+                    <p className="cart-total">Subtotal: ${subtotal}</p>
+                  </div>
+
+                  <button className="btn btn-danger" onClick={() => removeItem(it.id)}>
+                    Eliminar
+                  </button>
+                </li>
+              );
             })}
           </ul>
 
           <div className="cart-footer">
-            <h2>Total a pagar: ${total}</h2>
+            <h2>Total a pagar: ${total ?? ctxTotal}</h2>
             <button className="btn btn-outline" onClick={clear}>Vaciar carrito</button>
             <button className="btn" onClick={handleCheckout}>Finalizar compra</button>
           </div>
